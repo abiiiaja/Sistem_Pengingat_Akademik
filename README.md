@@ -18,15 +18,52 @@ Aplikasi desktop berbasis Python dan tkinter untuk mengelola jadwal pelajaran, t
 
 Status tugas hanya dapat diubah oleh Pengurus Kelas. Siswa hanya melihat daftar tugas.
 
+## Mengunduh Repositori
+
+Pilih salah satu cara berikut untuk mendapatkan kode sumber aplikasi:
+
+### 1. Menggunakan Git (Disarankan)
+Pastikan [Git](https://git-scm.com/) sudah terpasang, lalu jalankan perintah berikut di terminal (PowerShell / Command Prompt / Bash):
+
+```bash
+git clone https://github.com/abiiiaja/Sistem_Pengingat_Akademik.git
+cd Sistem_Pengingat_Akademik
+```
+
+### 2. Download ZIP
+1. Buka halaman repositori ini di browser.
+2. Klik tombol **Code** (berwarna hijau), lalu pilih **Download ZIP**.
+3. Ekstrak file `.zip` tersebut ke folder yang diinginkan di komputer Anda.
+
 ## Menjalankan
 
-Membutuhkan Python 3.10 atau lebih baru dengan tkinter. Tidak ada library tambahan.
+Membutuhkan Python 3.10 atau lebih baru dengan `tkinter`. Tidak ada library tambahan.
 
-```
+```bash
 python main.py
 ```
 
 Di Ubuntu atau Debian, pasang tkinter dengan `sudo apt install python3-tk`.
+
+### Penggunaan dengan PowerShell (Windows)
+
+Jika Anda menggunakan Windows, Anda dapat menjalankan perintah melalui **PowerShell**:
+
+1. Buka folder hasil clone atau ekstrak ZIP di File Explorer.
+2. Klik kanan pada area kosong di dalam folder, lalu pilih **Open in Terminal** / **Open PowerShell window here** (atau ketik `powershell` pada address bar File Explorer lalu tekan **Enter**).
+3. Pastikan Python sudah terpasang dan dikenali:
+   ```powershell
+   python --version
+   ```
+   *(Jika muncul error, coba gunakan `py --version` dan ganti perintah `python` di bawah menjadi `py`.)*
+4. Jalankan aplikasi:
+   ```powershell
+   python main.py
+   ```
+5. Untuk memastikan modul `tkinter` sudah tersedia di instalasi Python Anda, Anda dapat mengeceknya dengan:
+   ```powershell
+   python -m tkinter
+   ```
 
 Data disimpan di memori, sehingga kembali ke data contoh setiap aplikasi dijalankan ulang.
 
@@ -47,7 +84,9 @@ Data contoh dibuat relatif terhadap waktu aplikasi dijalankan, sehingga popup pe
 
 ## Pengujian
 
-```
+Di PowerShell, Command Prompt, atau Terminal Linux/macOS:
+
+```bash
 python -m unittest discover -s tests -t .
 ```
 
