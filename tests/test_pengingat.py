@@ -41,7 +41,7 @@ class TestPengingat(unittest.TestCase):
         tugas = Tugas("Esai", datetime(2026, 12, 21, 7, 0))
         self.ani.mengelolaTugasKelas(tugas)
         self.assertIn("Alarm Deadline Tugas", self.jenis(self.budi, SENIN_0645))
-        tugas.setStatusSelesai(True)
+        self.budi.tandaiSelesai(tugas)
         self.assertNotIn("Alarm Deadline Tugas", self.jenis(self.budi, SENIN_0645))
 
     def test_tugas_lewat_deadline_tidak_diingatkan(self):

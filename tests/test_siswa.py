@@ -31,14 +31,25 @@ class TestSiswa(unittest.TestCase):
         self.assertEqual(senin, ["Matematika", "Bahasa"])
         self.assertEqual(self.budi.melihatJadwal("Rabu"), [])
 
-    def test_mengelolaDaftarTugas_terurut_deadline(self):
+    def test_melihatDaftarTugas_terurut_deadline(self):
         penyimpanan.tambahTugas(Tugas("B", datetime(2026, 12, 30)))
         penyimpanan.tambahTugas(Tugas("A", datetime(2026, 12, 20)))
-        judul = [t.getJudulTugas() for t in self.budi.mengelolaDaftarTugas()]
+        judul = [t.getJudulTugas() for t in self.budi.melihatDaftarTugas()]
         self.assertEqual(judul, ["A", "B"])
 
-    def test_siswa_tidak_dapat_mengubah_status_tugas(self):
-        for nama in ("mengelolaTugasKelas", "setStatusSelesai", "mengelolaJadwalKelas",
+    def test_tanda_selesai_hanya_berlaku_untuk_siswa_itu(self):
+        tugas = Tugas("A", datetime(2026, 12, 20))
+        penyimpanan.tambahTugas(tugas)
+        self.budi.tandaiSelesai(tugas)
+        self.assertTrue(self.budi.isTugasSelesai(tugas))
+        self.assertFalse(self.dewi.isTugasSelesai(tugas))
+        tugas.setJudulTugas("A revisi")
+        self.assertTrue(self.budi.isTugasSelesai(tugas))
+        self.budi.batalkanSelesai(tugas)
+        self.assertFalse(self.budi.isTugasSelesai(tugas))
+
+    def test_siswa_tidak_dapat_mengelola_data_kelas(self):
+        for nama in ("mengelolaTugasKelas", "mengelolaJadwalKelas",
                      "membuatPengumuman", "mencatatPembayaranKas"):
             self.assertFalse(hasattr(self.budi, nama))
 

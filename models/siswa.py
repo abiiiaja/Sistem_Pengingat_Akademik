@@ -10,6 +10,7 @@ class Siswa(Pengguna):
         self.__kelas = kelas
         self.__preferensi = None
         self.__daftarKas = []
+        self.__tugasSelesai = set()
 
     def getKelas(self):
         return self.__kelas
@@ -37,8 +38,17 @@ class Siswa(Pengguna):
             jadwal = [j for j in jadwal if j.getHari() == hari]
         return sorted(jadwal, key=lambda j: (HARI.index(j.getHari()), j.getJamMulai()))
 
-    def mengelolaDaftarTugas(self):
+    def melihatDaftarTugas(self):
         return sorted(penyimpanan.daftarTugas, key=lambda t: t.getDeadline())
+
+    def tandaiSelesai(self, tugas):
+        self.__tugasSelesai.add(tugas)
+
+    def batalkanSelesai(self, tugas):
+        self.__tugasSelesai.discard(tugas)
+
+    def isTugasSelesai(self, tugas):
+        return tugas in self.__tugasSelesai
 
     def melihatPengumuman(self):
         daftar = [p for p in penyimpanan.daftarPengumuman if p.untukSiswa(self)]

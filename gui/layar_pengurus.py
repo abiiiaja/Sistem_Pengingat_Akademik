@@ -101,13 +101,12 @@ class LayarKelolaJadwal(LayarDasarPengurus):
 class LayarKelolaTugas(LayarDasarPengurus):
     def __init__(self, induk, aplikasi):
         super().__init__(induk, aplikasi, "Kelola Tugas",
-                         "Tambah tugas kelas, ubah deadline, dan tandai status. Hanya Pengurus Kelas yang dapat mengubah status.")
+                         "Tambah tugas kelas atau ubah judul dan deadline")
         self._terpilih = None
         self._daftar = []
         self._judul = tk.StringVar()
         self._tanggal = tk.StringVar()
         self._jam = tk.StringVar(value="23:59")
-        self._selesai = tk.BooleanVar(value=False)
 
         kartu = self._buatKartu()
         self._buatKolom(kartu, 0, "Judul tugas")
@@ -116,12 +115,10 @@ class LayarKelolaTugas(LayarDasarPengurus):
         ttk.Entry(kartu, textvariable=self._judul, width=26).grid(row=1, column=0, padx=(0, 12), pady=(4, 0))
         ttk.Entry(kartu, textvariable=self._tanggal, width=16).grid(row=1, column=1, padx=(0, 12), pady=(4, 0))
         ttk.Entry(kartu, textvariable=self._jam, width=8).grid(row=1, column=2, padx=(0, 12), pady=(4, 0))
-        ttk.Checkbutton(kartu, text="Sudah selesai", variable=self._selesai,
-                        style="Kartu.TCheckbutton").grid(row=1, column=3, padx=(0, 12), pady=(4, 0))
         self._buatAksi(kartu)
 
         bingkai, self._tabel = buatTabel(
-            self, [("judul", "Judul Tugas", 320), ("deadline", "Deadline", 170), ("status", "Status", 130)])
+            self, [("judul", "Judul Tugas", 420), ("deadline", "Deadline", 200)])
         bingkai.pack(fill="both", expand=True)
         self._tabel.bind("<<TreeviewSelect>>", self._pilih)
         self._kosongkanForm()
@@ -130,15 +127,13 @@ class LayarKelolaTugas(LayarDasarPengurus):
     def _muat(self):
         self._daftar = sorted(penyimpanan.daftarTugas, key=lambda t: t.getDeadline())
         isiTabel(self._tabel, [
-            (t.getJudulTugas(), t.getDeadline().strftime(FORMAT_TAMPIL),
-             "Selesai" if t.isStatusSelesai() else "Belum selesai") for t in self._daftar])
+            (t.getJudulTugas(), t.getDeadline().strftime(FORMAT_TAMPIL)) for t in self._daftar])
 
     def _kosongkanForm(self):
         self._terpilih = None
         self._judul.set("")
         self._tanggal.set(datetime.now().strftime("%d-%m-%Y"))
         self._jam.set("23:59")
-        self._selesai.set(False)
         self._tabel.selection_remove(self._tabel.selection())
 
     def _pilih(self, _):
@@ -150,7 +145,6 @@ class LayarKelolaTugas(LayarDasarPengurus):
         self._judul.set(self._terpilih.getJudulTugas())
         self._tanggal.set(deadline.strftime("%d-%m-%Y"))
         self._jam.set(deadline.strftime("%H:%M"))
-        self._selesai.set(self._terpilih.isStatusSelesai())
 
     def _bacaDeadline(self):
         try:
@@ -161,7 +155,7 @@ class LayarKelolaTugas(LayarDasarPengurus):
 
     def _simpan(self):
         try:
-            baru = Tugas(self._judul.get(), self._bacaDeadline(), self._selesai.get())
+            baru = Tugas(self._judul.get(), self._bacaDeadline())
         except ValueError as galat:
             tampilkanPeringatan(str(galat))
             return
@@ -169,7 +163,6 @@ class LayarKelolaTugas(LayarDasarPengurus):
         if self._terpilih is not None:
             tugas.setJudulTugas(baru.getJudulTugas())
             tugas.setDeadline(baru.getDeadline())
-            tugas.setStatusSelesai(baru.isStatusSelesai())
         self._pengurus.mengelolaTugasKelas(tugas)
         self._kosongkanForm()
         self._muat()

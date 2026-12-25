@@ -2,8 +2,8 @@ import tkinter as tk
 from datetime import datetime
 from tkinter import ttk
 
-from gui.komponen import (buatJudul, buatTabel, isiTabel, tampilkanInfo,
-                          tampilkanPeringatan)
+from gui.komponen import (buatJudul, buatTabel, indeksTerpilih, isiTabel,
+                          tampilkanInfo, tampilkanPeringatan)
 from gui.tema import FONT, WARNA
 from layanan.pengingat import kumpulkanPengingat
 from models.jadwal_pelajaran import HARI
@@ -56,17 +56,36 @@ class LayarJadwal(LayarDasarSiswa):
 class LayarTugas(LayarDasarSiswa):
     def __init__(self, induk, aplikasi):
         super().__init__(induk, aplikasi, "Daftar Tugas",
-                         "Tugas kelas beserta deadline. Status tugas dikelola oleh Pengurus Kelas.")
+                         "Pilih tugas untuk menandai selesai. Tanda ini hanya berlaku untuk Anda.")
         bingkai, self._tabel = buatTabel(
-            self, [("judul", "Judul Tugas", 320), ("deadline", "Deadline", 170), ("status", "Status", 130)])
+            self, [("judul", "Judul Tugas", 320), ("deadline", "Deadline", 170), ("status", "Status", 130)],
+            tinggi=8)
         bingkai.pack(fill="both", expand=True)
         self._kosong.pack(anchor="w", pady=(8, 0))
+        ttk.Button(self, text="Tandai Selesai / Batalkan", style="Utama.TButton",
+                   command=self._ubahStatus).pack(anchor="w", pady=(8, 0))
+        self._daftar = []
+        self._muat()
 
-        tugas = self._siswa.mengelolaDaftarTugas()
+    def _muat(self):
+        self._daftar = self._siswa.melihatDaftarTugas()
         isiTabel(self._tabel, [
             (t.getJudulTugas(), t.getDeadline().strftime(FORMAT_TAMPIL),
-             "Selesai" if t.isStatusSelesai() else "Belum selesai") for t in tugas])
-        self._kosong.config(text="" if tugas else "Belum ada tugas.")
+             "Selesai" if self._siswa.isTugasSelesai(t) else "Belum selesai") for t in self._daftar])
+        self._kosong.config(text="" if self._daftar else "Belum ada tugas.")
+
+    def _ubahStatus(self):
+        indeks = indeksTerpilih(self._tabel)
+        if indeks is None:
+            tampilkanPeringatan("Pilih tugas terlebih dahulu.")
+            return
+        tugas = self._daftar[indeks]
+        if self._siswa.isTugasSelesai(tugas):
+            self._siswa.batalkanSelesai(tugas)
+        else:
+            self._siswa.tandaiSelesai(tugas)
+        self._muat()
+        self._tabel.selection_set(str(indeks))
 
 
 class LayarPengumuman(LayarDasarSiswa):

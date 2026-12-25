@@ -29,13 +29,13 @@ class TestPengurusKelas(unittest.TestCase):
         self.assertEqual(len(penyimpanan.daftarJadwal), 1)
         self.assertEqual(penyimpanan.daftarJadwal[0].getJamMulai(), "09:00")
 
-    def test_pengurus_mengubah_status_tugas(self):
+    def test_pengurus_mengubah_tugas_tanpa_duplikat(self):
         tugas = Tugas("Esai", datetime(2026, 12, 25))
         self.ani.mengelolaTugasKelas(tugas)
-        tugas.setStatusSelesai(True)
+        tugas.setJudulTugas("Esai Sejarah")
         self.ani.mengelolaTugasKelas(tugas)
         self.assertEqual(len(penyimpanan.daftarTugas), 1)
-        self.assertTrue(self.budi.mengelolaDaftarTugas()[0].isStatusSelesai())
+        self.assertEqual(self.budi.melihatDaftarTugas()[0].getJudulTugas(), "Esai Sejarah")
 
     def test_membuatPengumuman(self):
         pengumuman = self.ani.membuatPengumuman("UTS", "Senin depan")

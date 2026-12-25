@@ -6,15 +6,15 @@ Aplikasi desktop berbasis Python dan tkinter untuk mengelola jadwal pelajaran, t
 
 | Kode | Kebutuhan | Aktor | Menu |
 |---|---|---|---|
-| KF-01 | Lihat jadwal harian dan mingguan | Siswa | Jadwal Pelajaran |
-| KF-02 | Pengingat otomatis jadwal harian | Siswa | Popup dan menu Pengingat |
-| KF-03 | Daftar tugas beserta deadline | Siswa | Daftar Tugas |
-| KF-04 | Alarm dan notifikasi deadline tugas | Siswa | Popup dan menu Pengingat |
-| KF-05 | Kelola jadwal dan tugas kelas | Pengurus Kelas | Kelola Jadwal, Kelola Tugas |
-| KF-06 | Pengumuman kelas terpusat | Pengurus Kelas | Buat Pengumuman, Beri Peringatan |
-| KF-07 | Preferensi notifikasi dan alarm | Siswa | Pengaturan Notifikasi |
-| KF-08 | Catat dan pantau pembayaran kas | Bendahara | Catat Pembayaran Kas, Pantau Kas |
-| KF-09 | Pengingat pembayaran kas | Siswa | Popup dan menu Pengingat |
+| KF-01 | Siswa dapat melihat jadwal pelajaran harian dan mingguan | Siswa | Jadwal Pelajaran |
+| KF-02 | Sistem dapat mengirim pengingat otomatis jadwal harian | Siswa | Popup dan menu Pengingat |
+| KF-03 | Siswa dapat melihat daftar tugas beserta deadline dan menandai status selesai miliknya | Siswa | Daftar Tugas |
+| KF-04 | Sistem dapat mengirim alarm dan notifikasi deadline tugas | Siswa | Popup dan menu Pengingat |
+| KF-05 | Pengurus Kelas dapat mengelola jadwal serta menambah dan mengubah tugas kelas secara terpusat | Pengurus Kelas | Kelola Jadwal, Kelola Tugas |
+| KF-06 | Sistem dapat membuat pengumuman kelas terpusat | Buat Pengumuman, Beri Peringatan |
+| KF-07 | Siswa dapat mengatur preferensi notifikasi dan alarm | Siswa | Pengaturan Notifikasi |
+| KF-08 | Bendahara dapat mencatat dan memonitor pembayaran kas kelas | Bendahara | Catat Pembayaran Kas, Pantau Kas |
+| KF-09 | PSistem dapat mengirim pengingat pembayaran kas | Popup dan menu Pengingat |
 
 Status tugas hanya dapat diubah oleh Pengurus Kelas. Siswa hanya melihat daftar tugas.
 

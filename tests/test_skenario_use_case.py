@@ -55,15 +55,22 @@ class TestTabel53PengingatJadwal(SkenarioDasar):
         self.assertEqual(kumpulkanPengingat(self.budi, SENIN_0650), [])
 
 
-class TestTabel54KelolaDaftarTugas(SkenarioDasar):
+class TestTabel54MelihatDanMenandaiTugas(SkenarioDasar):
     def test_alur_utama_menampilkan_tugas_dan_deadline(self):
         self.ani.mengelolaTugasKelas(Tugas("Esai", datetime(2026, 12, 25, 23, 59)))
-        tugas = self.budi.mengelolaDaftarTugas()
+        tugas = self.budi.melihatDaftarTugas()
         self.assertEqual(len(tugas), 1)
         self.assertIn("25-12-2026 23:59", tugas[0].menampilkanTugas())
 
+    def test_alur_utama_menandai_tanpa_memengaruhi_siswa_lain(self):
+        tugas = Tugas("Esai", datetime(2026, 12, 25, 23, 59))
+        self.ani.mengelolaTugasKelas(tugas)
+        self.budi.tandaiSelesai(tugas)
+        self.assertTrue(self.budi.isTugasSelesai(tugas))
+        self.assertFalse(self.dewi.isTugasSelesai(tugas))
+
     def test_alur_alternatif_daftar_kosong(self):
-        self.assertEqual(self.budi.mengelolaDaftarTugas(), [])
+        self.assertEqual(self.budi.melihatDaftarTugas(), [])
 
 
 class TestTabel55AlarmDeadline(SkenarioDasar):
@@ -84,7 +91,7 @@ class TestTabel56KelolaJadwalDanTugasKelas(SkenarioDasar):
         self.ani.mengelolaJadwalKelas(jadwal)
         self.ani.mengelolaTugasKelas(tugas)
         self.assertIn(jadwal, self.budi.melihatJadwal())
-        self.assertIn(tugas, self.dewi.mengelolaDaftarTugas())
+        self.assertIn(tugas, self.dewi.melihatDaftarTugas())
 
     def test_alur_alternatif_data_belum_lengkap(self):
         with self.assertRaises(ValueError):
@@ -92,12 +99,7 @@ class TestTabel56KelolaJadwalDanTugasKelas(SkenarioDasar):
         with self.assertRaises(ValueError):
             Tugas("", datetime(2026, 12, 28))
 
-    def test_hanya_pengurus_yang_mengubah_status_tugas(self):
-        tugas = Tugas("Laporan", datetime(2026, 12, 28, 12, 0))
-        self.ani.mengelolaTugasKelas(tugas)
-        tugas.setStatusSelesai(True)
-        self.ani.mengelolaTugasKelas(tugas)
-        self.assertTrue(self.budi.mengelolaDaftarTugas()[0].isStatusSelesai())
+    def test_siswa_tidak_dapat_mengubah_data_tugas(self):
         self.assertFalse(hasattr(self.budi, "mengelolaTugasKelas"))
 
 

@@ -54,7 +54,9 @@ def muatDataContoh(sekarang=None):
     lusa = (sekarang + timedelta(days=2)).replace(hour=23, minute=59, second=0, microsecond=0)
     ani.mengelolaTugasKelas(Tugas("Laporan Praktikum Fisika", lusa))
     ani.mengelolaTugasKelas(Tugas("Latihan Soal Integral", sekarang + timedelta(minutes=12)))
-    ani.mengelolaTugasKelas(Tugas("Esai Bahasa Indonesia", sekarang - timedelta(days=1), True))
+    esai = Tugas("Esai Bahasa Indonesia", sekarang - timedelta(days=1))
+    ani.mengelolaTugasKelas(esai)
+    budi.tandaiSelesai(esai)
 
     ani.membuatPengumuman("Ujian Tengah Semester",
                           "UTS dimulai Senin depan. Harap membawa alat tulis lengkap.")

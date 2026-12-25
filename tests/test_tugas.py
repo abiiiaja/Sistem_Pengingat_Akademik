@@ -11,19 +11,12 @@ class TestTugas(unittest.TestCase):
 
     def test_nilai_awal(self):
         self.assertIsInstance(self.tugas, INotifikasi)
-        self.assertFalse(self.tugas.isStatusSelesai())
 
     def test_menampilkanTugas_dan_pengingat(self):
         self.assertIn("Laporan Fisika", self.tugas.menampilkanTugas())
         self.assertIn("25-12-2026 23:59", self.tugas.menampilkanTugas())
-        self.assertIn("Belum selesai", self.tugas.menampilkanTugas())
         self.assertEqual(self.tugas.mengirimPengingat(),
                          "Alarm deadline: Laporan Fisika, batas pengumpulan 25-12-2026 23:59")
-
-    def test_status_selesai(self):
-        self.tugas.setStatusSelesai(True)
-        self.assertTrue(self.tugas.isStatusSelesai())
-        self.assertIn("Selesai", self.tugas.menampilkanTugas())
 
     def test_data_tidak_valid_ditolak(self):
         with self.assertRaises(ValueError):

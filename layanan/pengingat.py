@@ -12,8 +12,8 @@ def kumpulkanPengingat(siswa, sekarang):
             hasil.append((("jadwal", id(jadwal), hari),
                           "Pengingat Jadwal", jadwal.mengirimPengingat()))
 
-    for tugas in siswa.mengelolaDaftarTugas():
-        if tugas.isStatusSelesai():
+    for tugas in siswa.melihatDaftarTugas():
+        if siswa.isTugasSelesai(tugas):
             continue
         menit = tugas.hitungMenitMenujuDeadline(sekarang)
         if 0 <= menit <= batas:
